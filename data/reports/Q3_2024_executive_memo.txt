@@ -1,0 +1,38 @@
+NovaTech Inc. — Executive Memo: Q3 2024 Results
+Date: October 22, 2024
+From: CEO Marcus Hale
+To: Board of Directors
+
+OVERVIEW
+
+Q3 2024 was defined by two themes: continued financial outperformance and the early traction of our AI product suite. Revenue reached $448.9 million, up 27% year-over-year and 6.5% sequentially. Gross margin improved to 72.1%, our highest ever, as AI-assisted customer support and automated provisioning reduced our support cost per customer by 23%. Net income was $67.8 million (15.1% net margin).
+
+ENTERPRISE SEGMENT
+
+Enterprise revenue was $261.3 million in Q3, up 35% year-over-year. NovaTech AI Copilot, which moved into general availability for Enterprise customers in August (ahead of our Q4 plan), was the single largest driver of new Enterprise bookings in the quarter. Copilot contributed $28 million of incremental ARR through Q3, and 73% of new enterprise logos signed Copilot as part of their initial contract. Net revenue retention for Enterprise reached 118%, an all-time high.
+
+DEAL HIGHLIGHTS
+
+We closed five deals greater than $5 million in TCV during Q3, up from two such deals in Q3 2023. The largest was a three-year, $42 million expansion with a global financial services firm that is deploying NovaTech across all 38 of its regional subsidiaries. International revenue (ex-U.S.) reached 34% of total revenue in Q3, up from 28% a year ago, driven by strong performance in Western Europe and ANZ.
+
+SMB SEGMENT
+
+SMB revenue grew to $124.1 million in Q3, up 25% year-over-year. Self-serve bookings (no sales contact) now represent 44% of SMB new ARR, up from 31% a year ago, reflecting the success of our product-led growth investments. We launched NovaTech Starter — a freemium tier — in September. Within three weeks, 85,000 users signed up for Starter, validating our top-of-funnel strategy ahead of a full Q4 push.
+
+CONSUMER SEGMENT
+
+Consumer revenue was $63.5 million, down slightly sequentially as planned. We have made a strategic decision to reduce paid consumer acquisition in favor of organic and referral growth. MAU declined modestly to 9.9 million but registered users grew to 15.4 million, as Starter sign-ups overlap with our consumer user base. ARPU improved to $7.05 — the fifth consecutive quarterly increase.
+
+PROFITABILITY & CASH FLOW
+
+Operating expenses were $252.6 million. EBITDA was $91.2 million (20.3% EBITDA margin), the first time we have exceeded 20% EBITDA margin in a single quarter. Free cash flow was $73.4 million. We repurchased an additional $65 million of stock in Q3 under the new $250 million program. Cash position remained strong at $804 million.
+
+HEADCOUNT & PRODUCTIVITY
+
+Headcount reached 3,987 at September 30, 2024. Revenue per employee (annualized) increased to approximately $112,600, and we expect to exit 2024 above $115,000, placing NovaTech among the top quartile of SaaS companies on this metric.
+
+UPDATED 2024 GUIDANCE
+
+We are raising full-year 2024 revenue guidance to $1.69–1.71 billion (from $1.64–1.66 billion) and full-year net income to $210–220 million (from $175–185 million). We now expect to exit 2024 with annualized revenue run-rate exceeding $1.8 billion.
+
+— Marcus Hale, CEO

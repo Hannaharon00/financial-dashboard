@@ -1,0 +1,36 @@
+NovaTech Inc. — Executive Memo: Q2 2024 Results
+Date: July 24, 2024
+From: CEO Marcus Hale
+To: Board of Directors
+
+OVERVIEW
+
+Q2 2024 revenue was $421.6 million, up 28% year-over-year and 5.9% sequentially. This was our third consecutive quarter of GAAP profitability. Gross margin held steady at 71.2%, reflecting continued mix shift toward higher-margin Enterprise contracts. We crossed $1.6 billion in trailing twelve-month revenue, underscoring the durability of our growth trajectory.
+
+ENTERPRISE SEGMENT
+
+Enterprise revenue grew to $238.5 million, up 38% year-over-year. We added 52 net new enterprise clients in Q2, bringing the total to 1,847 enterprise accounts. Our government and public sector vertical was a particular bright spot, growing 61% year-over-year and contributing $34 million of Enterprise revenue. We signed a landmark 5-year, $180 million contract with a U.S. federal agency in June — the largest deal in NovaTech's history.
+
+SMB SEGMENT
+
+SMB revenue was $118.3 million, up 22% year-over-year, an acceleration from Q1's 19% growth. The recovery in SMB sentiment, combined with the February analytics module launch, drove net revenue retention to 112% — the highest level in six quarters. We attribute the acceleration to improving macro sentiment among small businesses and our expanded partner channel, which now contributes 18% of SMB new bookings.
+
+CONSUMER SEGMENT
+
+Consumer revenue reached $64.8 million in Q2, essentially flat sequentially but up 9% year-over-year. Total registered users grew to 14.9 million, while MAU reached 10.1 million. We made a deliberate decision to moderate consumer acquisition spending in Q2 to improve unit economics; the cohort-level payback period improved from 14 months to 11 months as a result. ARPU increased to $6.93.
+
+COST STRUCTURE & PROFITABILITY
+
+Operating expenses were $245.4 million. Net income was $54.2 million — a 12.9% net margin — as both revenue scale and operating leverage worked in our favor. EBITDA was $78.1 million (18.5% EBITDA margin), reflecting the most efficient quarter in the company's history.
+
+Headcount was 3,901 at quarter end, as we resumed hiring in engineering and go-to-market after the Q1 pause. We expect headcount to exit 2024 between 4,100 and 4,200.
+
+CAPITAL ALLOCATION
+
+In Q2 we repurchased $40 million of common stock at an average price of $94.20. Our balance sheet remains strong with $812 million in cash and equivalents and zero long-term debt. The Board has authorized a new $250 million share repurchase program effective Q3 2024.
+
+STRATEGIC PRIORITIES
+
+We are doubling down on AI-augmented analytics, which we believe is the next major product category for NovaTech. We announced the NovaTech AI Copilot in June, now in early access with 120 enterprise customers. Feedback has been exceptional — average session engagement among Copilot users is 2.4x that of non-users. We expect to broadly release Copilot in Q4 2024.
+
+— Marcus Hale, CEO

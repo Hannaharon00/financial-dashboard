@@ -1,0 +1,40 @@
+NovaTech Inc. — Annual Review: Full Year 2023 & Q4 2023
+Date: February 6, 2024
+From: CEO Marcus Hale & CFO Sandra Torres
+To: Board of Directors & Shareholders
+
+FULL YEAR 2023 SUMMARY
+
+NovaTech delivered $1.282 billion in total revenue for fiscal year 2023, up 26% from $1.017 billion in 2022. This marks our fourth consecutive year of above-20% revenue growth and our first year of GAAP profitability, with net income of $31.4 million versus a net loss of $74.2 million in 2022.
+
+Gross margin improved to 69.4% from 64.8% in 2022, driven by cloud infrastructure renegotiations (saving $28 million annually), a product mix shift toward Enterprise (which carries 80%+ gross margins), and the deprecation of three legacy product lines.
+
+Q4 2023 RESULTS
+
+Q4 2023 revenue was $368.4 million, up 30% year-over-year. Enterprise revenue was $194.2 million (up 46% year-over-year), SMB was $109.1 million (up 21%), and Consumer was $65.1 million (up 8%). Gross margin in Q4 was 70.3%. Net income for Q4 was $19.8 million. EBITDA was $46.1 million.
+
+Total users at December 31, 2023 stood at 13.8 million registered users and 9.4 million MAU.
+
+OPERATING HIGHLIGHTS 2023
+
+The most consequential decision of 2023 was the Enterprise pivot. In February 2023, we realigned 40% of our sales capacity from SMB toward Enterprise accounts. This caused a one-quarter SMB revenue deceleration in Q2 2023 but the Enterprise acceleration more than compensated. Enterprise accounted for 49.8% of 2023 revenue, compared to 38.4% in 2022.
+
+R&D investment was $234 million in 2023 (18.2% of revenue), funding three major platform releases: NovaTech Analytics 4.0 (Q1), the Unified API Gateway (Q3), and the early access preview of NovaTech AI Copilot (Q4). Of these, the AI Copilot has the largest revenue potential; the early access cohort showed 2x higher expansion rates versus non-Copilot enterprise customers.
+
+BALANCE SHEET
+
+We ended 2023 with $842 million in cash and cash equivalents, no long-term debt, and a current ratio of 3.2x. We completed a secondary offering in May 2023, raising $175 million net of fees, which funded the 2023 R&D program and international expansion.
+
+MARKET EXPANSION
+
+International revenue grew 47% in 2023 to $306 million (24% of total revenue). Key wins include a $35 million multi-year contract with a UK financial services group and our first $10 million-plus deals in Germany and Australia. We opened offices in Amsterdam, Sydney, and Singapore during 2023 and expect international to represent 30%+ of revenue in 2024.
+
+2022 COMPARISON (CONTEXT)
+
+For reference: 2022 full-year revenue was $1.017 billion, gross margin 64.8%, net loss $74.2 million, ending user count 11.1 million. The $106 million improvement in bottom-line performance from 2022 to 2023 ($74M loss → $31M profit) reflects both revenue scale and the significant improvement in cost structure, especially the infrastructure renegotiation completed in Q3 2022.
+
+2024 INITIAL GUIDANCE
+
+CFO Sandra Torres: "We enter 2024 with strong pipeline coverage — 3.2x our Q1 2024 quota — and expect to deliver full-year revenue of $1.58–1.60 billion. We anticipate full-year GAAP net income of $140–160 million, representing a net margin of 9–10%. Capital allocation priorities remain organic growth and opportunistic share repurchases; we have no acquisition plans at this time."
+
+— Marcus Hale, CEO; Sandra Torres, CFO

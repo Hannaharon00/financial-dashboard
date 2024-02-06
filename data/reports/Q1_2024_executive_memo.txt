@@ -1,0 +1,32 @@
+NovaTech Inc. — Executive Memo: Q1 2024 Results
+Date: April 18, 2024
+From: CEO Marcus Hale
+To: Board of Directors
+
+OVERVIEW
+
+Q1 2024 was a landmark quarter for NovaTech. We delivered $398.2 million in revenue, a 31% year-over-year increase and our strongest Q1 on record. Gross margin expanded 220 basis points to 70.8%, driven by infrastructure efficiency gains in our cloud platform and favorable pricing mix toward our higher-margin Enterprise tier.
+
+ENTERPRISE SEGMENT
+
+Enterprise revenue reached $218.4 million, up 42% year-over-year, accounting for 54.8% of total revenue — our first quarter where Enterprise exceeded the 50% threshold. We closed 47 new enterprise logos in the quarter, with average contract value increasing 18% to $1.2 million annually. The migration of three Fortune 100 clients to our NovaTech Pro platform contributed approximately $22 million of incremental ARR.
+
+SMB SEGMENT
+
+SMB revenue came in at $112.7 million, up 19% year-over-year. While growth moderated relative to prior quarters due to macro headwinds in the SMB sector, net revenue retention remained healthy at 108%. We launched a new self-serve analytics module in February that has driven a 14% reduction in churn among customers with fewer than 50 seats.
+
+CONSUMER SEGMENT
+
+Consumer revenue was $67.1 million, up 11% year-over-year. User growth accelerated, with total registered users reaching 14.2 million as of March 31, 2024. Monthly active users (MAU) grew to 9.8 million, and average revenue per user (ARPU) improved to $6.85 from $6.20 in Q1 2023. We saw particularly strong adoption in Southeast Asia, which added 620,000 net new users in the quarter.
+
+COST STRUCTURE & PROFITABILITY
+
+Operating expenses were $241.8 million in Q1 2024. We achieved net income of $36.4 million, compared to a net loss of $8.1 million in Q1 2023 — our second consecutive quarter of GAAP profitability. EBITDA was $61.3 million, representing a 15.4% EBITDA margin.
+
+Headcount stood at 3,812 employees at quarter end, up 8% year-over-year but below our original plan of 3,950 due to disciplined hiring. Revenue per employee reached approximately $104,700 on an annualized basis, a new company record.
+
+OUTLOOK
+
+We are raising our full-year 2024 revenue guidance to $1.64–1.66 billion from $1.58–1.60 billion, reflecting strong Enterprise pipeline and improving SMB retention. We expect net income to remain positive in all four quarters of 2024.
+
+— Marcus Hale, CEO
