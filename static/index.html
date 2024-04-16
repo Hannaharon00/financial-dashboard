@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTech Financial Intelligence</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #f1f5f9;
+      --surface:      #ffffff;
+      --border:       #e2e8f0;
+      --primary:      #1e40af;
+      --primary-lt:   #dbeafe;
+      --primary-dk:   #1e3a8a;
+      --text:         #0f172a;
+      --muted:        #64748b;
+      --green:        #059669;
+      --code-bg:      #0f172a;
+      --code-text:    #e2e8f0;
+      --shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:    0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);
+      --radius:       10px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0 28px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .logo { font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }
+    .badge {
+      background: rgba(255,255,255,.15);
+      font-size: .72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: .02em;
+    }
+
+    /* ── Main layout ─────────────────────────────────────────── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 16px 80px;
+    }
+
+    /* ── Query card ──────────────────────────────────────────── */
+    .query-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .query-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+    .input-row { display: flex; gap: 10px; }
+    #question {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: .9375rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s;
+      color: var(--text);
+      background: var(--surface);
+    }
+    #question:focus { border-color: var(--primary); }
+    #ask-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: .9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    #ask-btn:hover:not(:disabled) { background: var(--primary-dk); }
+    #ask-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* ── Example chips ───────────────────────────────────────── */
+    .examples-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: .8125rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-lt);
+    }
+
+    /* ── Loading ─────────────────────────────────────────────── */
+    #loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 48px 20px;
+    }
+    .spinner-wrap { position: relative; width: 40px; height: 40px; }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-step {
+      font-size: .875rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-dots::after {
+      content: '';
+      animation: dots 1.5s steps(4, end) infinite;
+    }
+    @keyframes dots {
+      0%   { content: ''; }
+      25%  { content: '.'; }
+      50%  { content: '..'; }
+      75%  { content: '...'; }
+      100% { content: ''; }
+    }
+
+    /* ── Error ───────────────────────────────────────────────── */
+    .error-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: #dc2626;
+      font-size: .9rem;
+      margin-bottom: 16px;
+    }
+
+    /* ── Results ─────────────────────────────────────────────── */
+    #results { display: none; }
+
+    .question-display {
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .question-display::before {
+      content: 'Q';
+      background: var(--primary);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 800;
+      border-radius: 6px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Final analysis card */
+    .final-card {
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .final-header {
+      background: var(--primary-lt);
+      border-bottom: 1px solid #bfdbfe;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .final-header-icon { font-size: .875rem; }
+    .final-header-title {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .final-body { padding: 20px 24px; }
+
+    /* Markdown-rendered final answer */
+    .md-content { font-size: .9375rem; line-height: 1.75; color: var(--text); }
+    .md-content p { margin-bottom: .75em; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content strong { font-weight: 600; }
+    .md-content ul, .md-content ol { padding-left: 1.5em; margin-bottom: .75em; }
+    .md-content li { margin-bottom: .25em; }
+    .md-content h1,.md-content h2,.md-content h3 {
+      font-weight: 700; margin: 1em 0 .4em;
+    }
+    .md-content h3 { font-size: 1rem; }
+    .md-content code {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: .85em;
+      font-family: 'Consolas', 'Monaco', monospace;
+    }
+
+    /* Detail accordions */
+    .details-section { display: flex; flex-direction: column; gap: 10px; }
+
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .accordion-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: background .12s;
+      text-align: left;
+      gap: 8px;
+    }
+    .accordion-btn:hover { background: #f8fafc; }
+    .acc-left { display: flex; align-items: center; gap: 8px; }
+    .acc-icon {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+    .acc-icon.sql    { background: #ede9fe; color: #7c3aed; }
+    .acc-icon.result { background: #ecfdf5; color: var(--green); }
+    .acc-icon.memo   { background: #fff7ed; color: #c2410c; }
+    .chevron {
+      color: var(--muted);
+      font-size: .65rem;
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+    .accordion-btn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .accordion-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+    .accordion-body.open { display: block; }
+
+    /* Code / pre */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Fira Code', 'Monaco', monospace;
+      font-size: .8125rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* SQL result */
+    .sql-result {
+      font-family: 'Consolas', 'Fira Code', 'Monaco', monospace;
+      font-size: .8125rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Commentary */
+    .commentary {
+      font-size: .875rem;
+      line-height: 1.75;
+      color: #374151;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">NovaTech Financial Intelligence</span>
+  <span class="badge">NVTK · Enterprise SaaS · 2022–2024</span>
+</header>
+
+<main>
+  <div class="query-card">
+    <div class="query-label">Ask a financial question</div>
+    <div class="input-row">
+      <input id="question" type="text"
+        placeholder="e.g. What was Q3 2024 revenue and what drove growth?" />
+      <button id="ask-btn" onclick="submitQuery()">Ask</button>
+    </div>
+  </div>
+
+  <div class="examples-label">Example questions</div>
+  <div class="chips" id="chips"></div>
+
+  <div id="loading">
+    <div class="spinner-wrap"><div class="spinner"></div></div>
+    <div class="loading-step" id="loading-text">
+      Analyzing<span class="step-dots"></span>
+    </div>
+  </div>
+
+  <div id="error"></div>
+  <div id="results"></div>
+</main>
+
+<script>
+const EXAMPLES = [
+  "What was NovaTech's revenue in Q3 2024 and what drove the growth?",
+  "Compare total revenue and net income across all quarters in 2024.",
+  "Which segment grew the fastest in Q1 2024 and what did management say?",
+  "What is NovaTech's gross margin trend from 2022 to 2024?",
+  "How many users did NovaTech have in Q3 2024 and what was ARPU?",
+  "Summarize the full-year 2023 financial performance.",
+];
+
+const LOADING_STEPS = [
+  "Generating SQL query",
+  "Querying PostgreSQL",
+  "Searching Pinecone",
+  "Synthesizing answer",
+];
+
+// Render example chips
+const chipsEl = document.getElementById("chips");
+EXAMPLES.forEach(q => {
+  const btn = document.createElement("button");
+  btn.className = "chip";
+  btn.textContent = q;
+  btn.onclick = () => { document.getElementById("question").value = q; submitQuery(); };
+  chipsEl.appendChild(btn);
+});
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") submitQuery();
+});
+
+async function submitQuery() {
+  const input    = document.getElementById("question");
+  const askBtn   = document.getElementById("ask-btn");
+  const loading  = document.getElementById("loading");
+  const results  = document.getElementById("results");
+  const errorEl  = document.getElementById("error");
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  // Reset UI
+  results.style.display = "none";
+  results.innerHTML = "";
+  errorEl.innerHTML = "";
+
+  askBtn.disabled = true;
+  loading.style.display = "flex";
+
+  // Cycle loading messages
+  let stepIdx = 0;
+  const loadingText = document.getElementById("loading-text");
+  const stepInterval = setInterval(() => {
+    stepIdx = (stepIdx + 1) % LOADING_STEPS.length;
+    loadingText.innerHTML = LOADING_STEPS[stepIdx] + '<span class="step-dots"></span>';
+  }, 3500);
+
+  try {
+    const resp = await fetch("/api/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({ detail: resp.statusText }));
+      throw new Error(err.detail || "Request failed");
+    }
+
+    renderResults(await resp.json());
+  } catch (err) {
+    errorEl.innerHTML = `<div class="error-card">⚠ ${esc(err.message)}</div>`;
+  } finally {
+    clearInterval(stepInterval);
+    loading.style.display = "none";
+    askBtn.disabled = false;
+  }
+}
+
+function renderResults(data) {
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+
+  // Question
+  const qDiv = document.createElement("div");
+  qDiv.className = "question-display";
+  qDiv.textContent = data.question;
+  results.appendChild(qDiv);
+
+  // Final analysis
+  const finalCard = document.createElement("div");
+  finalCard.className = "final-card";
+  finalCard.innerHTML = `
+    <div class="final-header">
+      <span class="final-header-icon">★</span>
+      <span class="final-header-title">Final Analysis</span>
+    </div>
+    <div class="final-body">
+      <div class="md-content">${renderMarkdown(data.final_answer)}</div>
+    </div>`;
+  results.appendChild(finalCard);
+
+  // Detail accordions
+  const details = document.createElement("div");
+  details.className = "details-section";
+  details.appendChild(makeAccordion(
+    "sql", "SQL", "SQL Query",
+    `<pre>${esc(data.sql_query)}</pre>`
+  ));
+  details.appendChild(makeAccordion(
+    "result", "▤", "Database Result",
+    `<div class="sql-result">${esc(data.sql_result)}</div>`
+  ));
+  details.appendChild(makeAccordion(
+    "memo", "☰", "Management Commentary",
+    `<div class="commentary">${esc(data.vector_context)}</div>`
+  ));
+  results.appendChild(details);
+
+  results.style.display = "block";
+  results.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function makeAccordion(iconClass, iconText, label, bodyHtml) {
+  const id = "acc-" + Math.random().toString(36).slice(2);
+  const div = document.createElement("div");
+  div.className = "accordion";
+  div.innerHTML = `
+    <button class="accordion-btn" aria-expanded="false"
+            onclick="toggleAcc(this,'${id}')">
+      <span class="acc-left">
+        <span class="acc-icon ${iconClass}">${iconText}</span>
+        ${label}
+      </span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-body" id="${id}">${bodyHtml}</div>`;
+  return div;
+}
+
+function toggleAcc(btn, id) {
+  const body = document.getElementById(id);
+  const open = body.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+}
+
+function renderMarkdown(text) {
+  if (typeof marked !== "undefined") {
+    return marked.parse(text);
+  }
+  // Fallback: escape and preserve line breaks
+  return `<p>${esc(text).replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+</script>
+</body>
+</html>
