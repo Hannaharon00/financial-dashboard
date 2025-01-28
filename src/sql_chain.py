@@ -116,3 +116,5 @@ def create_sql_chain() -> SQLQueryChain:
 
 def run_sql_query(chain: SQLQueryChain, question: str) -> dict:
     return chain.invoke(question)
+
+# Return empty result set instead of raising on no rows
