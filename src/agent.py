@@ -121,3 +121,6 @@ class FinancialAgent:
     def query(self, question: str) -> dict:
         """Synchronous wrapper around query_async."""
         return asyncio.run(self.query_async(question))
+
+# Both branches (SQL + vector) are fired concurrently via asyncio.gather
+# to minimise wall-clock latency on every user query
