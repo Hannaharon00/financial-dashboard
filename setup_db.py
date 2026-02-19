@@ -192,3 +192,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Seed data covers Q1 2022 through Q1 2025 (13 quarters)
