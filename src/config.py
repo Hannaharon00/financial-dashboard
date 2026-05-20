@@ -35,3 +35,5 @@ def validate():
             f"Missing required environment variables: {', '.join(missing)}\n"
             "Copy .env.example to .env and fill in your credentials."
         )
+
+LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.1"))
