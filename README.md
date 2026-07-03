@@ -93,3 +93,11 @@ python main.py --verbose "Compare 2023 vs 2024 net income"   # shows LangChain d
 └── docs/
     └── flows.md        # Implementation details and flow diagrams
 ```
+
+### Verbose mode
+
+Pass `--verbose` to see LangChain debug output including the raw SQL generated:
+
+```bash
+python main.py --verbose "Compare 2023 vs 2024 revenue"
+```
